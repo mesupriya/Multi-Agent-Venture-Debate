@@ -1,0 +1,27 @@
+# Environment variables
+.env
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Node dependencies and build files
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Logs and test results
+*.log
+backend.log
+backend_err.log
+frontend.log
+frontend_err.log
+test_pipeline.log
+
+# OS files
+.DS_Store
+Thumbs.db
