@@ -41,6 +41,18 @@ graph TD
 
 ---
 
+## 🤖 Meet the Agents
+
+The platform coordinates **5 specialized AI agents** to manage the lifecycle of the venture stress-test:
+
+1. **Discovery Agent**: Evaluates the initial user pitch for vagueness. If it lacks detail, the agent prompts the user with clarifying questions to systematically construct a standard **Startup Blueprint** and conceptual **Prototype Preview**.
+2. **Overview Agent**: Assesses the generated blueprint to compile initial market context and establishes the **6–10 Battle Topics** (core vulnerabilities) that need to be stress-tested.
+3. **Defender Agent (representing the Founder)**: Acts as the startup advocate. During the debate loop, it prepares initial claims (pitching solutions on a specific topic) and rebuttals to challenges. It has access to live search via **Tavily** to back up assertions with statistics.
+4. **Attacker Agent (representing the Skeptical VC)**: Acts as the red-team auditor. It challenges the founder's claims and rebuttals, conducting targeted web queries via **Tavily** to find competitor features, market risks, and negative statistics.
+5. **Judge Agent (representing the Incubator Director)**: Acts as the final synthesis engine. It reviews the entire conversational history, round evaluations, and user intervention decisions to calculate the final viability score, render the Go/No-Go investment verdict, and outline an actionable pivot roadmap.
+
+---
+
 ## ✨ Key Features
 
 *   **Guided Discovery Stage**: Automatically assesses the vagueness of raw startup pitches. If too abstract (e.g., *"I want to build a mobile app"*), it asks 3-5 targeted questions to assemble a structured **Business Blueprint** and a conceptual **Product Prototype**.
