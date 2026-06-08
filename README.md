@@ -115,6 +115,13 @@ npm run dev
 ```
 *The React UI will be available at http://localhost:5173.*
 
+### 5. Streamlit Dashboard Setup (Single-Process Alternative)
+As an alternative to running the separate FastAPI backend and React frontend, you can run the entire multi-agent loop inside a unified Python **Streamlit** dashboard:
+```bash
+streamlit run streamlit_app.py
+```
+*The Streamlit interface will be available at http://localhost:8501.*
+
 ---
 
 ## 🧪 Running Integration Tests
