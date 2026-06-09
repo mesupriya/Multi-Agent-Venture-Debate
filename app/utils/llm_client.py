@@ -102,6 +102,18 @@ class LLMClient:
                         '"mvp_features": ["Verified .edu email registration", "Basic listing creation", "Secure campus meeting points selector"]'
                         '}}'
                     )
+                elif "final response" in system_prompt and "Defender" in system_prompt:
+                    return (
+                        '{"final_response": "Our platform integrates note sharing and tutor booking directly, turning safety and convenience into a holistic educational suite that free classifieds cannot replicate."}'
+                    )
+                elif "counter" in system_prompt and "Attacker" in system_prompt:
+                    return (
+                        '{"counter": "Safety is rarely a monetizable feature in textbooks. Most students simply meet in daylight public campus locations for free."}'
+                    )
+                elif "rebuttal" in system_prompt and "Defender" in system_prompt:
+                    return (
+                        '{"rebuttal": "While zero-fee options exist, they lack physical safety guarantees and buyer protection, which parents and students are willing to pay a premium for."}'
+                    )
                 elif "makes a claim" in system_prompt or ("Defender Agent" in system_prompt and "claim" in system_prompt):
                     return (
                         '{"title": "Localized Trust Advantage",'
@@ -113,18 +125,6 @@ class LLMClient:
                         '{"title": "Zero-Fee Alternative Dominance",'
                         '"content": "Students are extremely price-sensitive. Local Facebook groups and Craigslist offer transaction fee-free trading, making a 10% fee app uncompetitive.",'
                         '"citations": ["https://example.com/churn-data"]}'
-                    )
-                elif "rebuttal" in system_prompt and "Defender" in system_prompt:
-                    return (
-                        '{"rebuttal": "While zero-fee options exist, they lack physical safety guarantees and buyer protection, which parents and students are willing to pay a premium for."}'
-                    )
-                elif "counter" in system_prompt and "Attacker" in system_prompt:
-                    return (
-                        '{"counter": "Safety is rarely a monetizable feature in textbooks. Most students simply meet in daylight public campus locations for free."}'
-                    )
-                elif "final response" in system_prompt and "Defender" in system_prompt:
-                    return (
-                        '{"final_response": "Our platform integrates note sharing and tutor booking directly, turning safety and convenience into a holistic educational suite that free classifieds cannot replicate."}'
                     )
                 elif "evaluator" in system_prompt or "strength score" in system_prompt or "Evaluate" in system_prompt:
                     if "Revenue" in user_prompt or "Feasibility" in user_prompt:
