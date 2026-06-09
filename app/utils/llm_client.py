@@ -81,7 +81,7 @@ class LLMClient:
                             '{"id": "q4", "text": "How do you plan to make money?", "choices": ["Subscription", "One-time purchase", "Ads", "Marketplace fees", "Freemium"]}'
                             ']}'
                         )
-                elif "Startup Architect" in system_prompt or "blueprint" in system_prompt:
+                elif "Startup Architect" in system_prompt or "generate_blueprint" in system_prompt:
                     return (
                         '{"blueprint": {'
                         '"name": "Textbookly",'

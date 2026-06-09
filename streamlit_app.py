@@ -592,22 +592,23 @@ elif st.session_state.step == 3:
             # System verdict card
             badge_html = ""
             if score_badge:
-                badge_html = f"""
-                <div style='display:flex; gap:0.5rem; align-items:center;'>
-                    <span class='score-badge defender'>DEF: {score_badge['defender']}</span>
-                    <span style='color:#6b7280; font-size:0.8rem;'>vs</span>
-                    <span class='score-badge attacker'>ATT: {score_badge['attacker']}</span>
-                </div>
-                """
-            st.markdown(textwrap.dedent(f"""
-            <div class='chat-bubble system'>
-                <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;'>
-                    <span class='bubble-header system'>⚖️ {name}</span>
-                    {badge_html}
-                </div>
-                <p style='margin:0; font-weight:600;'>{text}</p>
-            </div>
-            """), unsafe_allow_html=True)
+                badge_html = (
+                    f"<div style='display:flex; gap:0.5rem; align-items:center;'>"
+                    f"<span class='score-badge defender'>DEF: {score_badge['defender']}</span>"
+                    f"<span style='color:#6b7280; font-size:0.8rem;'>vs</span>"
+                    f"<span class='score-badge attacker'>ATT: {score_badge['attacker']}</span>"
+                    f"</div>"
+                )
+            st.markdown(
+                f"<div class='chat-bubble system'>"
+                f"<div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;'>"
+                f"<span class='bubble-header system'>⚖️ {name}</span>"
+                f"{badge_html}"
+                f"</div>"
+                f"<p style='margin:0; font-weight:600;'>{text}</p>"
+                f"</div>",
+                unsafe_allow_html=True
+            )
         else:
             is_def = (sender == "defender")
             cit_html = ""
@@ -619,14 +620,15 @@ elif st.session_state.step == 3:
             bubble_class = "defender" if is_def else "attacker"
             icon = "🛡️" if is_def else "🔥"
             
-            st.markdown(textwrap.dedent(f"""
-            <div class='chat-bubble {bubble_class}'>
-                <div class='bubble-header {header_class}'>{icon} {name}</div>
-                {f"<h4 style='margin:0 0 0.25rem 0;'>{title}</h4>" if title else ""}
-                <p style='margin:0; line-height:1.5;'>{text}</p>
-                {cit_html}
-            </div>
-            """), unsafe_allow_html=True)
+            st.markdown(
+                f"<div class='chat-bubble {bubble_class}'>"
+                f"<div class='bubble-header {header_class}'>{icon} {name}</div>"
+                f"{f'<h4 style=\"margin:0 0 0.25rem 0;\">{title}</h4>' if title else ''}"
+                f"<p style='margin:0; line-height:1.5;'>{text}</p>"
+                f"{cit_html}"
+                f"</div>",
+                unsafe_allow_html=True
+            )
 
     # ----------------- DEADLOCK INTERVENTION GATE -----------------
     if st.session_state.waiting_for_user_input:
